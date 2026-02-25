@@ -1,8 +1,8 @@
 package pl.kalkulator.zespolony;
 
 public class Complex {
-    private final double re;
-    private final double im;
+    final double re;
+    final double im;
 
     public Complex(double re, double im) {
         this.re = re;
@@ -34,14 +34,33 @@ public class Complex {
         return new Complex(licznik.re / mianownik, licznik.im / mianownik);
     }
 
-    public double abs() {
+    public double mod() {
         return Math.sqrt(re * re + im * im);
     }
 
     public double faza() {
         return Math.atan2(im, re);
     }
-
+    
+    public String polarNumbers(int precision) { //!!! przy GUI trzeba poprawic
+        double z = this.mod();
+        double phi = this.faza();
+        String format = "%." + precision + "f";
+        return String.format(format + " ∠ " + format + " rad", z, phi);
+    }
+    public String polarTrignometry(int precision){ //UPIEKNIENIE DO ZNANYCH KATOW
+        double z = this.mod();
+        double phi = this.faza();
+        String format = "%." + precision + "f";
+        return String.format(format + " * (cos(" + format + ") + j*sin(" + format + "))", z, phi, phi);
+    }
+    public String polarEuler(int precision){
+        double z = this.mod();
+        double phi = this.faza();
+        String format = "%." + precision + "f";
+        return String.format(format + "e^(j" + format + ")", z, phi);
+    }
+    
     @Override
     public String toString() {
         if (im == 0) return String.format("%.2f", re);
